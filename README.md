@@ -8,7 +8,7 @@ Create a Node Web Service linked to this repo's main branch. Root directory blan
 
 Run locally: HOST_PASSWORD='your-private-password' npm start; open http://localhost:3000.
 
-The first game question locks the lobby. Scores and gifts are server-owned. The host can reveal or let a timer close a question, and can assign a gift selection to any eligible player or the next highest scorer. Each participant can claim exactly one gift. Copy results before ending the session. No actual gift-card purchase or redemption is performed.
+The first game question locks the lobby. Scores are server-owned. The host can reveal or let a timer close a question, then choose Finish show to display the holiday awards and celebrate every attendee receiving the same $15 gift card. Tied winners share an award. The host can copy the attendance and award results for manual distribution. Practice mode uses virtual gifts only. No actual gift-card purchase or redemption is performed.
 
-The app has no persistent database. A process restart (including a free Render instance spin-down or redeploy) clears the room; avoid redeploying during play. The gift counts and dollar amounts are examples; adjust to actual attendance and permitted expenses. Fictional prices and survey-style points, traditional melodies. Do not use private staff information in co-worker clues without consent.
+The app has no persistent database. A process restart (including a free Render instance spin-down or redeploy) clears the room; avoid redeploying during play. The host sees a $15-per-attendee budget based on actual attendance. Fictional prices and survey-style points, traditional melodies. Do not use private staff information in co-worker clues without consent.
 

@@ -7,7 +7,7 @@ while(z<SPEED*SECONDS-10){let lane=Math.floor(rand()*3),kind=KINDS[Math.floor(ra
 function cookieCourse(seed,hazards=course(seed)){let rand=rng((seed^0x9e3779b9)>>>0),out=[],previous=0;
 for(let i=0;i<COOKIE_COUNT;i++){let z=11+i*(704-11)/(COOKIE_COUNT-1)+(i===0||i===COOKIE_COUNT-1?0:(rand()-.5)*2.4);let candidates=[];for(let j=0;j<10;j++){let x=j===0&&rand()<.38?clamp(previous+(rand()-.5)*3.4,-4.25,4.25):(rand()-.5)*8.5;let nearby=hazards.filter(o=>Math.abs(o.z-z)<1.6),clearance=nearby.length?Math.min(...nearby.map(o=>Math.abs(o.targetX-x))):10;candidates.push({x,clearance});if(clearance>=1.55&&Math.abs(x-previous)>.32)break}let pick=candidates.find(v=>v.clearance>=1.55&&Math.abs(v.x-previous)>.32)||candidates.sort((a,b)=>b.clearance-a.clearance)[0];previous=pick.x;out.push({id:i,z,x:pick.x,kind:'cookie',style:Math.floor(rand()*4)})}return out.sort((a,b)=>a.z-b.z)}
 
-function create(seed){const hazards=course(seed);return {seed,course:hazards,cookies:cookieCourse(seed,hazards),cookieNext:0,cookiesCollected:0,cookieFlash:0,tick:0,distance:0,x:0,velocity:0,jump:0,heldJump:false,hearts:3,hits:0,ice:0,slow:0,impactSlow:0,snowballs:0,flash:0,done:false,wreck:false,next:0,cleared:0,jumps:0}}
+function create(seed){const hazards=course(seed);return {seed,course:hazards,cookies:cookieCourse(seed,hazards),cookieNext:0,cookiesCollected:0,cookieFlash:0,tick:0,distance:0,x:0,velocity:0,jump:0,heldJump:false,hearts:3,hits:0,jimothyHits:0,ice:0,slow:0,impactSlow:0,snowballs:0,flash:0,done:false,wreck:false,next:0,cleared:0,jumps:0}}
 function height(s){return s.jump?2.2*Math.sin(Math.PI*s.jump/18):0}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function hazardX(o,d){if(o.kind==='snowman'||o.kind==='jimothy'){let lead=o.kind==='jimothy'?29:23,d0=o.z-lead,approach=clamp((d-d0)/lead,0,1);if(d<=o.z)return o.originX+(o.targetX-o.originX)*approach;return o.targetX+(-o.originX-o.targetX)*clamp((d-o.z)/14,0,1)}if(o.kind==='snowball'){let p=clamp((d-(o.z-17))/17,0,1);return o.originX+(o.targetX-o.originX)*p}return o.x}
@@ -16,10 +16,10 @@ while(s.next<s.course.length&&s.course[s.next].z<=s.distance){let o=s.course[s.n
 if(o.kind==='snowball'){if(y<.95){s.slow=TPS*2;s.snowballs++;s.flash=9}else s.cleared++;continue}
 if(o.kind==='ice'){if(y<.45)s.ice=36;else s.cleared++;continue}
 if((o.kind==='log'||o.kind==='rock')&&y>(o.kind==='log'?.65:1.1)){s.cleared++;continue}
-s.hits++;s.impactSlow=30;s.flash=18;let side=s.x>=x?1:-1;s.x=clamp(s.x+side*.65,-TRACK+.55,TRACK-.55);s.velocity=side*2}
+s.hits++;if(o.kind==='jimothy')s.jimothyHits=(s.jimothyHits||0)+1;s.impactSlow=30;s.flash=18;let side=s.x>=x?1:-1;s.x=clamp(s.x+side*.65,-TRACK+.55,TRACK-.55);s.velocity=side*2}
 if(!s.wreck)while(s.cookieNext<s.cookies.length&&s.cookies[s.cookieNext].z<=s.distance){let cookie=s.cookies[s.cookieNext++];if(cookie.z>=prior&&Math.abs(s.x-cookie.x)<=1.02&&height(s)<1.65){s.cookiesCollected++;s.cookieFlash=10}}
 if(s.jump&&++s.jump>=18)s.jump=0;if(s.tick>=TICKS)s.done=true;return s}
 function points(s){let base=Math.round(Math.min(1,s.distance/(SPEED*SECONDS))*100),bonus=s.tick>=TICKS&&!s.wreck?Math.max(0,50-15*s.hits):0;let cookies=s.cookiesCollected||0;return {base,bonus,cookies,total:base+bonus+cookies}}
-function stats(s){return {tick:s.tick,x:s.x,y:height(s),distance:Math.round(s.distance*10)/10,hearts:s.hearts,hits:s.hits,slow:s.slow||0,snowballs:s.snowballs||0,impactSlow:s.impactSlow||0,done:s.done,wreck:s.wreck,score:points(s).total,cookiesCollected:s.cookiesCollected||0,cookieFlash:s.cookieFlash||0,cleared:s.cleared}}
+function stats(s){return {tick:s.tick,x:s.x,y:height(s),distance:Math.round(s.distance*10)/10,hearts:s.hearts,hits:s.hits,jimothyHits:s.jimothyHits||0,slow:s.slow||0,snowballs:s.snowballs||0,impactSlow:s.impactSlow||0,done:s.done,wreck:s.wreck,score:points(s).total,cookiesCollected:s.cookiesCollected||0,cookieFlash:s.cookieFlash||0,cleared:s.cleared}}
 return {TPS,SECONDS,TICKS,SPEED,TRACK,COOKIE_COUNT,course,cookieCourse,create,step,height,points,stats,hazardX}
 });
