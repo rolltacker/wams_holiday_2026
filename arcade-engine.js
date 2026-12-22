@@ -3,10 +3,10 @@
 const TPS=20,MODES={present:45,stack:45,hockey:45,dash:60};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rng=seed=>{let x=seed>>>0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296}};
-function course(mode,seed){const r=rng(seed),out=[];if(mode==='present'){for(let t=46;t<MODES.present*TPS;t+=10+Math.floor(r()*9)){let k=r(),kind=k<.24?'coal':k<.36?'gold':'gift';out.push({at:t,x:.075+r()*.85,kind})}}if(mode==='dash'){for(let z=16;z<500;z+=9.8+r()*7.7)out.push({z,kind:r()<.5?'log':r()<.5?'snowman':'rock'})}return out}
+function course(mode,seed){const r=rng(seed),out=[];if(mode==='present'){for(let t=46;t<MODES.present*TPS;t+=10+Math.floor(r()*9)){let k=r(),kind=k<.264?'coal':k<.384?'gold':'gift';out.push({at:t,x:.075+r()*.85,kind})}}if(mode==='dash'){for(let z=16;z<500;z+=9.8+r()*7.7)out.push({z,kind:r()<.5?'log':r()<.5?'snowman':'rock'})}return out}
 function create(mode,seed){return {mode,seed,tick:0,score:0,x:.5,held:false,cooldown:0,flash:0,flashGood:false,course:course(mode,seed),next:0,caught:0,coal:0,misses:0,stack:[],best:0,drops:0,shot:null,goals:0,shots:0,distance:0,jump:0,slow:0,hits:0,cleared:0,done:false}}
 const ticks=mode=>MODES[mode]*TPS;
-const cookieX=t=>.5+.37*Math.sin(t*.083);
+const cookieX=t=>.5+.37*Math.sin(t*.0996);
 const HOCKEY={left:.32,right:.68,goalieRadius:.09,defenderRadius:.085,defenderTick:8,flightTicks:14};
 const goalieX=t=>.5+.16*Math.sin(t*.097)+.025*Math.sin(t*.23);
 const defenderX=t=>.5+.245*Math.sin(t*.063+1.8)+.035*Math.sin(t*.17);
