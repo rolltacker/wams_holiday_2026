@@ -119,6 +119,7 @@ if(route==='/api/answer'){if(r.mode==='memory'||r.mode==='sled'||Arcade.MODES[r.
 if(route==='/api/open-door'){openDoor(r,Number(b.id),playerFor(r,t));return json(res,{ok:true})}
 hostFor(r,t);
 if(route==='/api/practice-start'){if(!r.practice||r.phase!=='lobby'||r.pending||r.wheel)fail('Practice picker is only available in an idle practice lobby.',403);if(!Object.hasOwn(deck,b.mode)&&!(b.mode==='coworker'&&r.facts.length))fail('Unknown game.');r.joinClosed=true;startRound(r,b.mode,b.seconds);return json(res,{ok:true})}
+if(route==='/api/host-start'){if(r.phase!=='lobby'&&r.phase!=='revealed')fail('Finish the current round before picking a new game.');if(!r.players.length)fail('Wait for at least one player.');if(!Object.hasOwn(deck,b.mode)&&!(b.mode==='coworker'&&r.facts.length))fail('Unknown game.');r.joinClosed=true;r.wheel=null;r.pending=null;startRound(r,b.mode,b.seconds);return json(res,{ok:true,state:state(r,t)})}
 if(route==='/api/spin'){spinWheel(r,b.seconds);return json(res,{ok:true})}
 if(route==='/api/lobby'){if(r.phase==='lobby')return json(res,{ok:true,state:state(r,t)});if(r.phase!=='revealed')fail('Finish the current round first.');r.phase='lobby';r.mode='';r.question=null;r.deadline=0;r.startedAt=0;r.wheel=null;r.pending=null;for(const p of r.players){p.response=null;p.submitted=0;p.memory=null;p.sled=null;p.arcade=null}return json(res,{ok:true,state:state(r,t)})}
 if(route==='/api/start'){if(r.phase!=='revealed'||b.mode!==r.mode)fail('Choose the next game through the calendar.');startRound(r,r.mode,b.seconds);return json(res,{ok:true})}
