@@ -120,7 +120,7 @@ if(route==='/api/open-door'){openDoor(r,Number(b.id),playerFor(r,t));return json
 hostFor(r,t);
 if(route==='/api/practice-start'){if(!r.practice||r.phase!=='lobby'||r.pending||r.wheel)fail('Practice picker is only available in an idle practice lobby.',403);if(!Object.hasOwn(deck,b.mode)&&!(b.mode==='coworker'&&r.facts.length))fail('Unknown game.');r.joinClosed=true;startRound(r,b.mode,b.seconds);return json(res,{ok:true})}
 if(route==='/api/spin'){spinWheel(r,b.seconds);return json(res,{ok:true})}
-if(route==='/api/lobby'){if(r.phase!=='revealed')fail('Finish the current round first.');r.phase='lobby';r.mode='';r.question=null;r.deadline=0;r.wheel=null;r.pending=null;return json(res,{ok:true})}
+if(route==='/api/lobby'){if(r.phase==='lobby')return json(res,{ok:true,state:state(r,t)});if(r.phase!=='revealed')fail('Finish the current round first.');r.phase='lobby';r.mode='';r.question=null;r.deadline=0;r.startedAt=0;r.wheel=null;r.pending=null;for(const p of r.players){p.response=null;p.submitted=0;p.memory=null;p.sled=null;p.arcade=null}return json(res,{ok:true,state:state(r,t)})}
 if(route==='/api/start'){if(r.phase!=='revealed'||b.mode!==r.mode)fail('Choose the next game through the calendar.');startRound(r,r.mode,b.seconds);return json(res,{ok:true})}
 if(route==='/api/reveal'){reveal(r);return json(res,{ok:true})}
 if(route==='/api/finish'){if(r.phase==='question')fail('Reveal the current question before ending the show.');if(!r.players.length)fail('No players yet.');r.phase='finished';r.wheel=null;r.pending=null;return json(res,{ok:true})}
