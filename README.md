@@ -12,3 +12,7 @@ The host spins the shared random selection wheel; the first spin locks the lobby
 
 The app has no persistent database. A process restart (including a free Render instance spin-down or redeploy) clears the room; avoid redeploying during play. The host sees a $15-per-attendee budget based on actual attendance. Fictional prices and survey-style points, traditional melodies. Do not use private staff information in co-worker clues without consent.
 
+
+## Holiday arcade
+
+Present Panic (45s), Cookie Stack (45s), Snow Hockey (45s), and Reindeer Dash (60s) are included in the randomized calendar doors. Desktop keyboard and touch controls are supported. Reindeer Dash shows every entrant in a shared race view with distance and jump progress; bumps slow racers without eliminating them. The server replays game controls and awards points. In an idle practice lobby, the host can select any specific game without spinning the wheel.
